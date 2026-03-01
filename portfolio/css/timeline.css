@@ -1,0 +1,270 @@
+/* ═══════════════════════════════════════════════════════════════════
+   TIMELINE - SMOOTH TURN & WIND STREAM
+   ═══════════════════════════════════════════════════════════════════ */
+
+.timeline {
+    min-height: 500vh;
+    background: var(--bg-black);
+    position: relative;
+    overflow: hidden;
+    perspective: 800px;
+}
+
+.tl-river {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-50%);
+}
+
+#timelineCard {
+    position: absolute;
+    width: 380px;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+    will-change: transform;
+    z-index: 10;
+}
+
+/* --- PLANE WRAPPER --- */
+.plane-wrapper {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.7) rotateY(0deg);
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+    transform-style: preserve-3d;
+}
+
+#timelineCard.flying .plane-wrapper {
+    opacity: 1;
+}
+
+/* --- WIND TRACE (Multi-line) --- */
+.wind-trace {
+    position: absolute;
+    top: 50%;
+    right: 85%;
+    /* Behind the tail */
+    width: 180px;
+    height: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+    opacity: 0;
+    /* Hidden by default */
+}
+
+#timelineCard.flying .wind-trace {
+    opacity: 1;
+}
+
+/* The individual stream lines */
+.wind-trace span {
+    display: block;
+    height: 2px;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 2px;
+    transform-origin: right center;
+    transform: scaleX(0);
+    /* Start collapsed */
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Staggered animation for lines */
+#timelineCard.flying .wind-trace span:nth-child(1) {
+    width: 100%;
+    animation: stream 0.8s 0.0s infinite alternate ease-in-out;
+}
+
+#timelineCard.flying .wind-trace span:nth-child(2) {
+    width: 140px;
+    animation: stream 0.8s 0.1s infinite alternate ease-in-out;
+    opacity: 0.7;
+}
+
+#timelineCard.flying .wind-trace span:nth-child(3) {
+    width: 80px;
+    animation: stream 0.8s 0.2s infinite alternate ease-in-out;
+    opacity: 0.5;
+}
+
+@keyframes stream {
+    0% {
+        transform: scaleX(0.6);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* --- CONTENT WRAPPER --- */
+.content-wrapper {
+    position: relative;
+    background: #fff;
+    padding: 30px 30px 30px 60px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    background-image:
+        linear-gradient(#e0e0e0 1px, transparent 1px),
+        linear-gradient(90deg, transparent 49px, #ffb8b8 49px, #ffb8b8 51px, transparent 51px);
+    background-size: 100% 25px, 100% 100%;
+}
+
+#timelineCard.flying .content-wrapper {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* Text Styles */
+#timelineCard h3 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+#timelineCard span#timelineRole {
+    display: block;
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#timelineCard p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #333;
+}
+
+#timelineCard span#timelineYear {
+    display: block;
+    margin-top: 15px;
+    font-size: 10px;
+    color: #777;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+/* GHOSTS */
+#landedCards {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.tl-ghost {
+    position: absolute;
+    width: 380px;
+    max-height: 120px;
+    /* Clip — only show top portion */
+    overflow: hidden;
+    background: rgba(60, 60, 60, 0.6);
+    padding: 20px 20px 20px 50px;
+    border-radius: 4px;
+    opacity: 0;
+    color: #ccc;
+    backdrop-filter: blur(2px);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 100% 25px;
+}
+
+.tl-ghost h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.tl-ghost p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ENERGY CORE (ORB)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.energy-core {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, 50%) scale(0.5);
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.energy-core.visible {
+    opacity: 1;
+}
+
+.core-inner {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #fff 0%, #00ffcc 60%, #008877 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc;
+    z-index: 2;
+}
+
+.core-glow {
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(circle, rgba(0, 255, 204, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    filter: blur(10px);
+}
+
+/* Pulsing Animation */
+@keyframes corePulse {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: brightness(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+.energy-core.charging .core-inner {
+    animation: corePulse var(--pulse-speed, 2s) infinite ease-in-out;
+}
+
+/* High-intensity bloom neon filter for green accents */
+:root {
+    --neon-green: #00ffcc;
+    --neon-bloom: drop-shadow(0 0 10px rgba(0, 255, 204, 0.8)) drop-shadow(0 0 20px rgba(0, 255, 204, 0.4));
+}
+
+.neon-bloom {
+    filter: var(--neon-bloom);
+}
